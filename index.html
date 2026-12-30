@@ -99,6 +99,7 @@ dialog::backdrop{background:rgba(7,31,27,.95)}
 #ba{background:var(--m);padding:clamp(72px,9vw,140px) 0}
 .cmps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4.5vw,70px) clamp(20px,3.4vw,60px);padding:clamp(36px,4.5vw,70px) var(--pad) 0}
 .cmp.w{grid-column:1/-1}
+#cmps{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cmp h3{font-size:clamp(24px,2.3vw,38px);line-height:1.3;margin-top:16px}.cmp h3[dir=ltr]{font-family:Outfit,sans-serif;text-align:right}
 .cmp p{font-size:clamp(18px,1.6vw,25px)}
 .sl{--x:50%;position:relative;aspect-ratio:3/4;border-radius:30px;overflow:hidden;background:var(--k);cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -111,7 +112,6 @@ dialog::backdrop{background:rgba(7,31,27,.95)}
 .sl .bb{right:16px}.sl .ab{left:16px}
 .wide{padding:clamp(24px,3vw,46px) var(--pad) 0}.wide .play{width:100%;height:auto;aspect-ratio:16/9;display:block;transform:none;border-radius:30px;box-shadow:none}
 .box.w{width:min(94vw,calc((100dvh - 150px)*16/9))}.box.w video{aspect-ratio:16/9}
-.posts .cmps{grid-template-columns:minmax(0,1fr)}
 [hidden]{display:none!important}
 @media(max-aspect-ratio:1/1){
 nav a:not(.cta){display:none}
@@ -120,7 +120,7 @@ nav a:not(.cta){display:none}
 .play{height:auto;width:min(84vw,calc((100svh - 290px)*9/16));border-radius:28px}
 .p h2,.p h2[dir=ltr]{font-size:clamp(44px,12.5vw,90px);text-align:center}.p p{margin-top:4px}
 .pairs{grid-template-columns:minmax(0,1fr);gap:56px}
-.cmps{grid-template-columns:minmax(0,1fr)}.sl{border-radius:22px}.wide .play{border-radius:22px}.sl b{top:10px;padding:3px 14px;font-size:15px}.sl .bb{right:10px}.sl .ab{left:10px}
+.cmps,#cmps{grid-template-columns:minmax(0,1fr)}.sl{border-radius:22px}.wide .play{border-radius:22px}.sl b{top:10px;padding:3px 14px;font-size:15px}.sl .bb{right:10px}.sl .ab{left:10px}
 .pair .play{width:52%}.films .play,.wide .play{width:100%}.films{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.films .play{border-radius:20px}.films .play span{inset:auto 8px 8px 8px;padding:5px 6px;font-size:15px;text-align:center}
 .pr{flex-wrap:wrap}.pr img{flex:1 1 40%}
 .all{margin-top:12px}
@@ -166,7 +166,7 @@ const V=['v4','v2','v7','v8','v5','v9','v10','v3','v11'];
 const CL={hosny:{n:'حسني',t:'فيديوهات بتبدأ من المطبخ وتخلص على السفرة، وصور للأطباق.',v:['v4','h1','h7','h5'],h:'الأطباق في صور',p:[['h-a','p7','h-c'],['h-e','h-d','h-b','h-f']]},
 kamona:{n:'كمنة',t:'الشواية والدخان والمكان من جوه، وبوستات بنفس طعم الفيديو.',v:['v5','k1','k4','k0'],h:'البوستات',p:[['p2','p11','k-a']]},
 retro:{n:'Retro',t:'كل طبق ومشروب ليه فيديو قصير، والبوستات ماشية معاه.',v:['v7','r1','r2','r3'],h:'البوستات',p:[['r-b','r-c'],['p9','r-a','r-d']]},
-v:{n:'V Fragrances',t:'إعلانات للعطر بممثلين وأماكن تصوير مختلفة، وبوستات شكلها واحد.',v:['v2','f3','f2','f4'],h:'البوستات',p:[['p1','p6','v-a'],['p4','p8','p10','p12']]}};
+v:{n:'V Fragrances',t:'إعلانات للعطر بممثلين وأماكن تصوير مختلفة، وبوستات شكلها واحد.',v:['v2','f3','f2','f4'],h:'البوستات',p:[['p1','p6','v-a'],['p4','p8','p10','p12']],c:['vc','v']}};
 CL.gym={n:'الجيم',t:'تمرين متصوّر من قريب، وفيلم كامل لـ Super Gym.',v:['g1','g2','v11'],wide:'sg',h:'فيلم Super Gym',p:[],c:['gym']};
 const PAGE={'الجيم':'gym','حسني':'hosny','كمنة':'kamona','Retro':'retro','V Fragrances':'v'};
 const P=[['p1','p2','s4','p3','s3','s1','p4','p5','p6'],['p7','p8','s2','p9','s5','p10','p11','p12']];
@@ -176,11 +176,12 @@ const ltr=s=>/[A-Z]/.test(s)?'dir="ltr"':'';
 const card=(k,set,txt='شغّله بالصوت')=>`<button type="button" class="play" data-k="${k}" data-set="${set}" aria-label="شغّل فيديو ${D[k][0]}، ${D[k][1]}، بالصوت"><video muted loop playsinline preload="none" poster="img/${k}.webp" src="media/${k}-loop.mp4"></video><span>${txt}</span></button>`;
 const bvid=k=>`<video muted loop playsinline preload="none" poster="img/${k}.webp" src="media/${k}-loop.mp4" aria-hidden="true"></video>`;
 const WIDE={sg:1};
-const BA={gym:['Super Gym','اللقطة الخام، وبعدها المونتاج والمؤثرات.','ba-g',1],hosny:['حسني','صورة الطبق من التصوير، وبعدها البوست الجاهز.','ba-h'],v:['V Fragrances','بوست من الصفحة قبل، وبوست من الشكل الجديد.','ba-v']};
-const cmp=k=>{const [n,p,f,w]=BA[k];return `<div class="cmp${w?' w':''}"><div class="sl" role="slider" tabindex="0" aria-label="قبل وبعد، ${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w?66:50}" ${w?'style="--x:66%" data-v="media/ba-gym.mp4"':''}><img src="img/${f}0.webp" alt="${n} قبل" loading="lazy">${w?'<canvas width="960" height="540" hidden></canvas>':''}<div class="af"><img src="img/${f}1.webp" alt="${n} بعد" loading="lazy">${w?'<canvas width="960" height="540" hidden></canvas>':''}</div><i></i><b class="bb">قبل</b><b class="ab">بعد</b></div><h3 ${ltr(n)}>${n}</h3><p>${p}</p></div>`};
+const BA={gym:['Super Gym','اللقطة الخام، وبعدها المونتاج والمؤثرات.','ba-g',{w:960,h:540,src:'media/ba-gym.mp4',x:66,wide:1}],hosny:['حسني','صورة الطبق من التصوير، وبعدها البوست الجاهز.','ba-h'],v:['V Fragrances','بوست من الصفحة قبل، وبوست من الشكل الجديد.','ba-v'],
+vc:['V Fragrances','لقطات خام من الكاميرا، وبعدها تلوين الفيديو.','ba-c',{w:720,h:960,src:'media/ba-vlog.mp4',x:50}]};
+const cmp=k=>{const [n,p,f,w]=BA[k];return `<div class="cmp${w&&w.wide?' w':''}"><div class="sl" role="slider" tabindex="0" aria-label="قبل وبعد، ${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w?w.x:50}" ${w?`style="--x:${w.x}%" data-v="${w.src}"`:''}><img src="img/${f}0.webp" alt="${n} قبل" loading="lazy">${w?`<canvas width="${w.w}" height="${w.h}" hidden></canvas>`:''}<div class="af"><img src="img/${f}1.webp" alt="${n} بعد" loading="lazy">${w?`<canvas width="${w.w}" height="${w.h}" hidden></canvas>`:''}</div><i></i><b class="bb">قبل</b><b class="ab">بعد</b></div><h3 ${ltr(n)}>${n}</h3><p>${p}</p></div>`};
 const SETS={film:['sg'],home:V,bts:['v4','h1','h7']};
 $('track').innerHTML=V.map(k=>{const n=D[k][0];return `<article class="p"><div><h2 ${ltr(n)}>${n.replace(' ','<br>')}</h2><p>${D[k][1]}</p>${PAGE[n]?`<a class="all" href="#${PAGE[n]}">كل شغل ${n}</a>`:''}</div>${card(k,'home')}</article>`}).join('');
-$('cmps').innerHTML=['gym','hosny','v'].map(cmp).join('');
+$('cmps').innerHTML=['gym','vc','hosny','v'].map(cmp).join('');
 $('pairs').innerHTML=[['b2','v4'],['b82','h1'],['b87','h7']].map(([b,k])=>`<div class="pair">${bvid(b)}<h3>${D[k][1]}</h3>${card(k,'bts','النتيجة بالصوت')}</div>`).join('');
 $('reel').innerHTML=['b72','b78','b30','b16','b77','b36','b21'].map(bvid).join('');
 $('wall').innerHTML=P.map(r=>`<div class="row">${r.map(p=>`<img src="img/${p}.webp" alt="${ALT[p]}" loading="lazy">`).join('')}</div>`).join('');
@@ -199,7 +200,7 @@ document.addEventListener('pointermove',e=>{const s=e.target.closest&&e.target.c
 document.addEventListener('keydown',e=>{const s=e.target.closest&&e.target.closest('.sl');if(!s)return;const d={ArrowLeft:-5,ArrowRight:5}[e.key];if(d){e.preventDefault();setX(s,parseFloat(s.style.getPropertyValue('--x')||50)+d)}});
 // one stacked clip (raw on top, finished below) feeds both sides, so they stay in step
 const clips=el=>{if(calm)return;el.querySelectorAll('.sl[data-v]').forEach(s=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='none';v.src=s.dataset.v;const c=[...s.querySelectorAll('canvas')],g=c.map(x=>x.getContext('2d'));let on=false;
-const draw=()=>{if(!on||!s.isConnected){v.pause();return}if(v.readyState>1){g.forEach((x,i)=>x.drawImage(v,0,i*540,960,540,0,0,960,540));c.forEach(x=>x.hidden=false)}requestAnimationFrame(draw)};
+const draw=()=>{if(!on||!s.isConnected){v.pause();return}if(v.readyState>1){g.forEach((x,i)=>{const{width:W,height:H}=c[i];x.drawImage(v,0,i*H,W,H,0,0,W,H)});c.forEach(x=>x.hidden=false)}requestAnimationFrame(draw)};
 new IntersectionObserver(l=>{const n=l[l.length-1].isIntersecting;if(n&&!on){on=true;v.play().catch(()=>{});draw()}else if(!n){on=false;v.pause()}},{threshold:.15}).observe(s)})};clips($('home'));
 // scroll state shared with the 3D line
 const S=window.S={work:0,shift:0,contact:0,hide:false,calm};
