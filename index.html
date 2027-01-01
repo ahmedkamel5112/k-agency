@@ -48,11 +48,11 @@ h1{font-size:clamp(52px,8.6vw,150px);line-height:1.16;max-width:7em}
 .row{display:flex;gap:22px;width:max-content;will-change:transform}
 .row img{height:clamp(270px,36vw,560px);aspect-ratio:4/5;object-fit:cover;border-radius:26px;display:block}
 #services{background:var(--m);padding:clamp(72px,9vw,140px) 0}
-#services ul,.nums{list-style:none;padding:0;margin-top:clamp(30px,4vw,60px)}
-#services li,.nums li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4vw;align-items:center;padding:clamp(16px,1.9vw,30px) var(--pad);border-top:2px solid var(--g);transition:background .25s,color .25s}
-#services li:last-child,.nums li:last-child{border-bottom:2px solid var(--g)}
-#services h3,.nums h3{font-size:clamp(32px,4.6vw,78px);line-height:1.25}
-#services li p,.nums p{font-size:clamp(18px,1.6vw,25px)}
+#services ul{list-style:none;padding:0;margin-top:clamp(30px,4vw,60px)}
+#services li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4vw;align-items:center;padding:clamp(16px,1.9vw,30px) var(--pad);border-top:2px solid var(--g);transition:background .25s,color .25s}
+#services li:last-child{border-bottom:2px solid var(--g)}
+#services h3{font-size:clamp(32px,4.6vw,78px);line-height:1.25}
+#services li p{font-size:clamp(18px,1.6vw,25px)}
 @media(hover:hover){#services li:hover{background:var(--o);color:#fff}}
 #contact{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px var(--pad) 60px}
 #contact h2{font-size:clamp(52px,8.6vw,150px);line-height:1.16;max-width:6.4em}
@@ -127,7 +127,7 @@ nav a:not(.cta){display:none}
 .all{margin-top:12px}
 .play{width:min(80vw,calc((100svh - 350px)*9/16))}
 .row img{height:62vw}.row,.wall{gap:14px}
-#services li,.nums li{grid-template-columns:minmax(0,1fr);gap:2px}
+#services li{grid-template-columns:minmax(0,1fr);gap:2px}
 #contact{justify-content:flex-end}
 #flat{padding:70px 0 52vh!important}
 }
@@ -171,7 +171,7 @@ v:{n:'V Fragrances',t:'إعلانات للعطر بممثلين وأماكن ت�
 CL.gym={n:'الجيم',t:'تمرين متصوّر من قريب، وفيلم كامل لـ Super Gym.',v:['g1','g2','v11'],wide:'sg',h:'فيلم Super Gym',p:[],c:['gym']};
 CL.rubix={n:'Rubix Park',t:'المكان كله في كام ثانية: الأكل والناس والليل.',v:['v8','x1','xo','xn'],h:'الصور والبوستات',p:[['x-vibes','x-match'],['x-treats','x-s2','x-r1'],['x-s3','x-h4']]};
 CL.cafe={n:'Cafe',t:'مشروبات تعطّشك من ورا الشاشة، متصوّرة في Rubix Park.',v:['x3','xm','xt'],h:'صور المشروبات',p:[['x-p2','x-duo'],['x-r2','x-p3','x-s4'],['x-u3','x-r3']]};
-CL.realestate={n:'Real Estate',t:'إعلانات عقارية من الموقع ومن المكتب، بتشرح المشروع في أقل من دقيقة.',v:['e1','e2','e3','e4','e5','e6','e7','e8'],cols:4,h:'أرقام الكامبينز',p:[],nums:[['539','119.52'],['444','58.19'],['438','94.36'],['351','121.08']]};
+CL.realestate={n:'Real Estate',t:'إعلانات عقارية من الموقع ومن المكتب، بتشرح المشروع في أقل من دقيقة.',v:['e1','e2','e3','e4','e5','e6','e7','e8'],cols:4};
 CL.brand={n:'K Agency',t:'هويتنا إحنا: من أول اسكتش لحد الكارت واليافطة.',v:[],h:'الهوية',l:1,p:[['id02'],['id03','id04'],['id05','id06'],['id07','id08'],['id09'],['id10','id13'],['id11','id12'],['id14','id15'],['id16']]};
 const PAGE={'Real Estate':'realestate','Rubix Park':'rubix','Cafe':'cafe','الجيم':'gym','حسني':'hosny','كمنة':'kamona','Retro':'retro','V Fragrances':'v'};
 const P=[['p1','p2','s4','p3','s3','s1','p4','p5','p6','po-h1','x-p2','po-k2','po-h6','x-match'],['p7','p8','s2','p9','s5','p10','p11','p12','po-k1','x-duo','po-h2','po-k3','po-h5']];
@@ -226,7 +226,7 @@ addEventListener('scroll',move,{passive:true});addEventListener('resize',size);a
 const keys=Object.keys(CL);
 const prs=(a,l)=>a.map(r=>`<div class="pr${l?' l':''}">${r.map(p=>`<img src="img/${p}.webp" alt="${ALT[p]}" loading="lazy">`).join('')}</div>`).join('');
 const render=id=>{const c=CL[id],nx=keys[(keys.indexOf(id)+1)%keys.length],N=CL[nx].n;
-$('client').innerHTML=`<section class="chead"><a class="back" href="#work">ارجع لكل الشغل</a><h1 ${ltr(c.n)}>${c.n}</h1><p>${c.t}</p></section>${c.v.length?`<section class="films" style="--n:${c.cols||c.v.length}" aria-label="الفيديوهات">${c.v.map(k=>`<div>${card(k,id)}<p>${D[k][1]}</p></div>`).join('')}</section>`:''}${c.h?`<section class="posts solid">${c.p0?`<h2 class="big">${c.h0}</h2>${prs(c.p0)}`:''}<h2 class="big"${c.p0?' style="margin-top:clamp(60px,8vw,120px)"':''}>${c.h}</h2>${c.wide?`<div class="wide">${card(c.wide,'film')}</div>`:''}${prs(c.p,c.l)}${c.nums?`<p class="lead">1,772 ليد من 4 حملات، بمتوسط 98 جنيه لليد. من غير أسماء العملاء.</p><ul class="nums">${c.nums.map(([a,b])=>`<li><h3><span dir="ltr">${a}</span> ليد</h3><p><span dir="ltr">${b}</span> جنيه لليد الواحد</p></li>`).join('')}</ul>`:''}${c.c?`<h2 class="big" style="margin-top:clamp(60px,8vw,120px)">قبل وبعد</h2><div class="cmps">${c.c.map(cmp).join('')}</div>`:''}</section>`:''}<a class="nextc" href="#${nx}"><span>${nx==='brand'?'وهويتنا إحنا':'العميل اللي بعده'}</span><b ${ltr(N)}>${N}</b></a>`;watch($('client'));clips($('client'))};
+$('client').innerHTML=`<section class="chead"><a class="back" href="#work">ارجع لكل الشغل</a><h1 ${ltr(c.n)}>${c.n}</h1><p>${c.t}</p></section>${c.v.length?`<section class="films" style="--n:${c.cols||c.v.length}" aria-label="الفيديوهات">${c.v.map(k=>`<div>${card(k,id)}<p>${D[k][1]}</p></div>`).join('')}</section>`:''}${c.h?`<section class="posts solid">${c.p0?`<h2 class="big">${c.h0}</h2>${prs(c.p0)}`:''}<h2 class="big"${c.p0?' style="margin-top:clamp(60px,8vw,120px)"':''}>${c.h}</h2>${c.wide?`<div class="wide">${card(c.wide,'film')}</div>`:''}${prs(c.p,c.l)}${c.c?`<h2 class="big" style="margin-top:clamp(60px,8vw,120px)">قبل وبعد</h2><div class="cmps">${c.c.map(cmp).join('')}</div>`:''}</section>`:''}<a class="nextc" href="#${nx}"><span>${nx==='brand'?'وهويتنا إحنا':'العميل اللي بعده'}</span><b ${ltr(N)}>${N}</b></a>`;watch($('client'));clips($('client'))};
 const go=(h,smooth)=>{const id=h.replace('#','');
 if(CL[id]){if(!page)homeY=scrollY;page=id;$('home').hidden=true;$('client').hidden=false;render(id);scrollTo(0,0);move();return}
 const was=page;if(was){page=null;$('client').hidden=true;$('client').innerHTML='';$('home').hidden=false;size()}
